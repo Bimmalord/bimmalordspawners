@@ -1,15 +1,30 @@
-# BimmalordSpawners-26.4.1 — Changelog
+# BimmalordSpawners-26.4.2 — Changelog
+
+## 26.4.2 — Resource-pack hash startup fix
+
+- Fixed `prepareBundledResourcePack()` deleting `BimmalordSpawners-RP.zip` immediately after extracting it.
+- The cleanup now removes only obsolete legacy filenames and preserves the current bundled resource pack.
+- The plugin can now open the extracted ZIP and calculate its SHA-1 hash, preventing the startup error `Could not calculate the bundled resource-pack hash`.
+- Bumped the plugin, Gradle and JAR versions to `26.4.2` so servers running the affected `26.4.1` release can detect the hotfix through GitHub Releases.
+
+## Previous release history (26.4.1 and earlier)
+
+## GitHub release update endpoint
+
+- Preconfigured `update-check.latest-version-url` to `https://api.github.com/repos/Bimmalord/bimmalordspawners/releases/latest`.
+- Fresh installations use this endpoint automatically. Existing configurations with a missing or blank URL are populated on startup.
+- The updater reads `tag_name` from the latest published GitHub Release; publish each stable version with a matching numeric tag such as `26.4.2`.
 
 ## Release and package naming
 
-- Set the Bukkit/Paper plugin metadata version to `26.4.1`.
-- Set the Gradle project version to `26.4.1`; the update checker reads the installed version from `plugin.yml`.
-- Kept the generated JAR filename as `BimmalordSpawners-26.4.1.jar`.
+- Set the Bukkit/Paper plugin metadata version to `26.4.2`.
+- Set the Gradle project version to `26.4.2`; the update checker reads the installed version from `plugin.yml`.
+- Kept the generated JAR filename as `BimmalordSpawners-26.4.2.jar`.
 
-- Renamed the distributable source archive and project directory to `BimmalordSpawners-26.4.1`.
-- Configured Gradle to generate the plugin JAR as `BimmalordSpawners-26.4.1.jar`.
+- Renamed the distributable source archive and project directory to `BimmalordSpawners-26.4.2`.
+- Configured Gradle to generate the plugin JAR as `BimmalordSpawners-26.4.2.jar`.
 - Updated the Gradle project name, Windows build script, README and integration API instructions.
-- Aligned the internal plugin version in `plugin.yml` and Gradle to `26.4.1`, matching the source ZIP, project directory and generated JAR filename.
+- Aligned the internal plugin version in `plugin.yml` and Gradle to `26.4.2`, matching the source ZIP, project directory and generated JAR filename.
 
 ## Java source naming cleanup
 
@@ -41,7 +56,7 @@
 - OPs are privately notified when a newer version is available; the message includes the installed and available version numbers.
 - OPs who join after the check also receive the notice, at most once per player during that server session.
 - Supports a plain-text version response and the GitHub latest-release API `tag_name` field.
-- The update message is configurable in `config.yml`; no release URL is assumed or hardcoded.
+- The update message is configurable in `config.yml`; the current project build supplies its GitHub Releases endpoint as the default.
 
 ## Personal first-join welcome message
 
