@@ -1,0 +1,41 @@
+# Bimmalord Spawners main menu. Layout and icon positions follow the supplied reference.
+size: 54
+title: '<gradient:#0b4c54:#4e9380:#0b4c54><bold>Bimmalord Spawner Shop</bold></gradient>'
+buy-spawner:
+  slot: 11
+  material: SPAWNER
+  name: '&6&lShop'
+  lore: ['&7Buy new spawners.', '&eClick to open']
+my-spawners:
+  slot: 13
+  material: OBSERVER
+  name: '&b&lManage Spawners'
+  lore: ['&7View and manage your spawners.', '&eClick to open']
+spawn-interval-upgrades:
+  slot: 15
+  material: ENDER_EYE
+  name: '&e&lUpgrades'
+  lore: ['&7Improve your spawners.', '&eClick to open']
+sell:
+  slot: 29
+  material: EMERALD
+  name: '&6&lSell'
+  lore: ['&7Sell drops from your inventory.', '&eClick to open']
+settings:
+  slot: 31
+  material: REDSTONE_TORCH
+  name: '&f&lSettings'
+  lore: ['&7Change plugin settings.', '&eClick to open']
+close:
+  slot: 49
+  material: IRON_DOOR
+  name: '&c&lClose'
+  lore: ['&7Close this menu.']
+
+# Player information shown on the main menu.
+player-head:
+  slot: 45
+  material: PLAYER_HEAD
+  name: '&6&l{player}'
+  lore:
+    - '&7Balance: &a{balance}'

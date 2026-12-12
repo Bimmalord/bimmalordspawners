@@ -1,0 +1,237 @@
+# ============================================================
+# BimmalordSpawners | Main Configuration
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. Language
+# ------------------------------------------------------------
+# Available languages: en (English), nl (Dutch).
+# Language files are stored in the languages/ folder.
+language: "en"
+
+# Settings values used by the Settings GUI. Currency changes the displayed symbol/format only;
+# it does not convert or change the currency managed by the selected economy provider.
+settings:
+  currency: USD
+  notifications: true
+  compact-gui: false
+
+# ------------------------------------------------------------
+# 2. Commands and permissions
+# ------------------------------------------------------------
+# Configure the main command, aliases and enabled subcommands.
+commands:
+  fireopal: "bimmalordspawners"
+  spawners: "bimmalordspawners"
+  spawners-aliases: ["spawners"]
+  player: ["info", "help", "sell"] # Permission: bimmalordspawners.spawners
+  admin: ["adminhelp", "ahelp", "give", "take", "takeplaced", "reload"] # Permission: bimmalordspawners.admin (default: OP)
+
+# ------------------------------------------------------------
+# 3. Spawner settings
+# ------------------------------------------------------------
+# Text and GUI layouts are configured separately in languages/ and gui/.
+stack-radius: 5.0
+max-stack: 64
+
+# Per-player stack-capacity progression. Each purchase adds the configured amount.
+stack-upgrades:
+  enabled: true
+  increase-per-level: 16
+  maximum-stack: 256
+  base-price: 125000.0
+  price-multiplier: 2.5
+max-iron-golem-stack: 250
+silk-touch-required: true # Operators bypass this requirement.
+show-hologram: true
+
+# Legacy settings retained for existing configurations.
+# Active spawn timings are configured in interval-upgrades.yml.
+iron-golem-spawner-min-delay-ticks: 200
+iron-golem-spawner-max-delay-ticks: 800
+
+# ------------------------------------------------------------
+# 4. Shop and upgrade prices
+# ------------------------------------------------------------
+shop:
+  spawner-price: 125000.0
+
+upgrade-prices:
+  tier-0: 50000.0 # First unlock: Coal. Without this, managed golems drop nothing.
+  tier-1: 125000.0
+  tier-2: 175000.0
+  tier-3: 250000.0
+  tier-4: 325000.0
+  tier-5: 400000.0
+  tier-6: 500000.0
+
+# ------------------------------------------------------------
+# 5. Economy provider
+# ------------------------------------------------------------
+# Select the balance system used for spawner purchases, upgrades and item sales.
+#
+# Supported economy providers:
+# VAULT                         - Uses the server economy registered through Vault.
+# VAULTUNLOCKED                 - Uses the VaultUnlocked v2 default currency.
+# VAULTUNLOCKED:<currency>      - Uses a named VaultUnlocked currency.
+# PLAYER_POINTS                 - Uses the player's PlayerPoints balance (whole numbers only).
+# EXCELLENT_ECONOMY:<currency>  - Uses the selected ExcellentEconomy currency.
+# COINSENGINE:<currency>        - Uses the selected CoinsEngine currency.
+# VOTING_PLUGIN                 - Uses VotingPlugin points (whole numbers only).
+# ECOBITS:<currency>            - Uses the selected EcoBits currency.
+# ZESSENTIALS:<currency>        - Uses the selected zEssentials economy.
+# GEMS_ECONOMY:<currency>       - Uses a GemsEconomy Reloaded currency.
+# ULTRA_ECONOMY                 - Uses UltraEconomy's primary Vault balance.
+# ECONOMYSHOPGUI                - Uses the default currency configured in EconomyShopGUI.
+# ECONOMYSHOPGUI-PREMIUM        - Uses the default currency configured in EconomyShopGUI Premium.
+# EXP                           - Uses raw player experience points (whole numbers only).
+# LEVELS                        - Uses player XP levels (whole numbers only).
+# ITEM:material:<MATERIAL>      - Uses physical items, for example ITEM:material:DIAMOND.
+# INTERNAL                      - Uses a separate Bimmalord Spawners balance.
+#
+# Notes:
+# - EconomyShopGUI and EconomyShopGUI Premium use their public API; the generic
+#   ECONOMYSHOPGUI option automatically detects either edition.
+# - Both EconomyShopGUI editions require a version with the API (free 3.9+ / Premium 1.12+).
+# - The EconomyShopGUI option follows its default economy-provider in its own config.yml.
+# - External providers must be installed, enabled and expose the API used by their adapter.
+# - Replace <currency> with the currency ID configured in the selected provider.
+# - ITEM currencies also require whole-number amounts and a valid item material.
+# - ULTRA_ECONOMY currently supports its primary Vault balance, not named currencies.
+# - GEMS_ECONOMY connects to the GemsEconomy Reloaded API.
+# - INTERNAL balances are stored separately and are not shared with other economy plugins.
+#
+# Default: VAULT
+economy-provider: VAULT
+
+# ------------------------------------------------------------
+# 6. Selling
+# ------------------------------------------------------------
+# The main-menu Sell GUI sells all plugin-managed spawners owned by the player.
+# Price is paid per individual spawner unit, including units inside placed stacks.
+# Set spawners-enabled false to disable only the GUI spawner sale.
+# /bimmalordspawners sell remains the separate configured inventory-item sale.
+# The listed value is paid per item and is transferred through economy-provider above.
+# Items that are not listed here are left in the player's inventory.
+# With whole-unit economy providers, make sure each sale total is a whole number.
+# FIRE_OPAL_GEM and FIRE_OPAL_BLOCK refer to the plugin's own custom item IDs;
+# ordinary PAPER and NOTE_BLOCK items do not count as Fire Opal items.
+# External custom items can also be priced by their exact provider ID:
+#   "NEXO:fireopal_gem": 250.0
+#   "ITEMSADDER:myitems:ancient_coin": 500.0
+# NEXO uses its item ID; ItemsAdder uses its namespace:id. These are examples only.
+sell:
+  enabled: true
+  spawners-enabled: false
+  spawner-price: 125000.0
+  prices:
+    COAL: 0.85
+    COPPER_INGOT: 0.90
+    IRON_INGOT: 1.50
+    GOLD_INGOT: 1.75
+    DIAMOND: 2.00
+    EMERALD: 4.75
+    FIRE_OPAL_GEM: 8.75
+    FIRE_OPAL_BLOCK: 78.75
+
+# ------------------------------------------------------------
+# 7. Spawn eggs
+# ------------------------------------------------------------
+# When enabled, spawn eggs work only on plugin-managed spawners.
+spawn-eggs:
+  enabled: false
+
+# ------------------------------------------------------------
+# 8. GUI item provider and optional integrations
+# ------------------------------------------------------------
+# Default provider for GUI icons that do not define their own `provider`.
+# Available: VANILLA, BUILTIN, NEXO, ITEMSADDER
+# A provider set directly on an individual GUI item takes priority over this setting.
+# For BUILTIN/NEXO/ITEMSADDER, configure the matching item-id on that GUI item.
+# If a selected custom item cannot be loaded, its configured vanilla material is used.
+gui-item-provider: VANILLA
+
+# Each third-party integration can be enabled or disabled independently.
+integrations:
+  nexo:
+    enabled: true
+  itemsadder:
+    enabled: true
+  placeholderapi:
+    enabled: true # Registers %bimmalordspawners_...% placeholders when PlaceholderAPI is installed.
+# The Java API and Bukkit events are always available to other plugins that depend on this plugin.
+
+# ------------------------------------------------------------
+# 9. PlaceholderAPI placeholders
+# ------------------------------------------------------------
+# These placeholders are registered when PlaceholderAPI is installed and
+# integrations.placeholderapi.enabled is true. They are player-specific.
+# Use them in scoreboards, tab lists, holograms and other PlaceholderAPI plugins.
+#
+# %bimmalordspawners_spawners%
+#   Total number of spawners owned by the player, including stacked amounts.
+# %bimmalordspawners_total_spawners%
+#   Alias of spawners.
+# %bimmalordspawners_stacks%
+#   Number of spawner stacks owned by the player.
+# %bimmalordspawners_total_stacks%
+#   Alias of stacks.
+# %bimmalordspawners_tier%
+#   Highest tier level among the player's spawners (-1 if none are upgraded).
+# %bimmalordspawners_highest_tier%
+#   Alias of tier.
+# %bimmalordspawners_interval%
+#   Highest interval-upgrade level among the player's spawners (0 if none).
+# %bimmalordspawners_highest_interval%
+#   Alias of interval.
+# %bimmalordspawners_upgraded_stacks%
+#   Number of spawner stacks with tier 0 or higher.
+# %bimmalordspawners_unupgraded_stacks%
+#   Number of spawner stacks that have not been upgraded (tier below 0).
+#
+# Note: These placeholders return numeric values, not formatted currency amounts.
+
+# ------------------------------------------------------------
+# 10. Plugin-managed resource pack delivery
+# ------------------------------------------------------------
+# The resource pack is bundled inside the BimmalordSpawners plugin JAR.
+# Minecraft clients still need a public, direct HTTP(S) download URL for the ZIP.
+# Upload BimmalordSpawners-RP.zip to your web/file host and paste its download URL here.
+# Add a port to the URL only if your file host explicitly requires a custom web port
+# (for example: http://example.com:8123/BimmalordSpawners-RP.zip).
+# Do NOT use your Minecraft server port unless the file host uses that same port.
+# The plugin calculates the SHA-1 hash from its bundled copy automatically.
+resource-pack:
+  enabled: false
+  url: ""
+  force: false
+  delay-ticks: 40
+  prompt: "Bimmalord Spawners uses a custom resource pack for its menus and items."
+# ------------------------------------------------------------
+# 11. First-load announcements
+# ------------------------------------------------------------
+# Customize the prefix and both message templates below. MiniMessage tags and legacy
+# color codes (&) are supported. The public message supports the {player} placeholder.
+# The public welcome is sent privately once per player and tracked in announcement-data.yml.
+# The OP-only thank-you is sent once per server; its sent flag is managed automatically.
+announcements:
+  prefix: '&8&l[<gradient:#2E3192:#1BFFFF><bold>Bimmalord Spawners</bold></gradient>&8&l]'
+  op-message: '&7Thank you for downloading and using <gradient:#2E3192:#1BFFFF><bold>Bimmalord Spawners</bold></gradient>'
+  public-message: '&7Hello &#FFA500&l{player}&7, this server uses <gradient:#2E3192:#1BFFFF><bold>Bimmalord Spawners</bold></gradient> &7plugin. Now you can manage your own spawners. Find out how it works with: &e/bimmalordspawners info'
+  first-op-message-sent: false
+
+# ------------------------------------------------------------
+# 12. Plugin update notifications (OP only)
+# ------------------------------------------------------------
+# The plugin checks this URL asynchronously at startup and reports the result in the server console.
+# The console shows the installed version, and then either the available version or an up-to-date confirmation.
+# The URL may return either:
+#   - Plain text containing only a version number, for example: 26.4.10
+#   - A GitHub latest-release API JSON response containing a tag_name value.
+# No URL is preconfigured because this source package does not identify a public
+# release repository. Set latest-version-url to your hosted version file or API URL.
+# Update notifications are sent privately to OPs, with both versions shown.
+update-check:
+  enabled: true
+  latest-version-url: ""
+  message: '&8&l[<gradient:#2E3192:#1BFFFF><bold>Bimmalord Spawners</bold></gradient>&8&l] &7A new version is available! &8(Current: &c{current-version}&8 | &7Available: &a{latest-version}&8)'
