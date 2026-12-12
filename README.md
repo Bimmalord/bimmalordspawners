@@ -1,4 +1,4 @@
-# BimmalordSpawners-26.4.1
+# BimmalordSpawners-26.4.2
 
 Bimmalord Spawners is a Bukkit plugin built against the Spigot API and designed for Spigot, Paper and Purpur servers for managing spawners, spawner stacks and upgrades. It includes configurable menus, economy integrations, language settings and a bundled resource pack.
 
@@ -17,7 +17,7 @@ Bimmalord Spawners is a Bukkit plugin built against the Spigot API and designed 
 
 ## First-load chat announcements
 
-The prefix and both message templates are configurable under `announcements` in `config.yml`. The public welcome is sent privately to each player on their first join and is tracked by UUID in `announcement-data.yml`; it is not broadcast to other players. The OP-only thank-you is a separate one-time server announcement sent only to online operators and tracked by `announcements.first-op-message-sent` in `config.yml`.
+The prefix and both first-load message templates are configurable under `announcements` in `config.yml`. Message text accepts Minecraft legacy color codes (`&7`, `&e`, `&l`, and hex codes such as `&#FFA500`); the Bimmalord Spawners name keeps its MiniMessage gradient. The public welcome supports `{player}` and is sent privately to each player once, tracked by UUID in `announcement-data.yml`. The OP-only thank-you is sent once per server to online operators; its `first-op-message-sent` flag is managed in `config.yml`. The obsolete global `first-public-message-sent` option is removed.
 
 ## Commands and permissions
 
@@ -41,7 +41,7 @@ This is a source-code archive. It does **not** contain a prebuilt plugin JAR.
 1. Use JDK 27 and Gradle 9.9.3.
 2. Open the `plugin-source` directory.
 3. Run `build-windows.bat`, or run `gradle clean build` from `plugin-source`.
-4. The plugin JAR is generated in `plugin-source/build/libs/` as `BimmalordSpawners-26.4.1.jar`.
+4. The plugin JAR is generated in `plugin-source/build/libs/` as `BimmalordSpawners-26.4.2.jar`.
 
 The project compiles with Java release 25 and uses the Java 27 toolchain. Test the JAR on separate Spigot, Paper and Purpur test servers before deploying it. Purpur support is based on the Bukkit/Spigot API compatibility layer; a runtime test on the exact target build is still recommended.
 
@@ -49,7 +49,7 @@ The project compiles with Java release 25 and uses the Java 27 toolchain. Test t
 
 At startup, the plugin can check a version endpoint without blocking the server thread. When a newer version is found, each OP receives a private chat message showing the installed and available version. OPs who join later also receive the message once during that server session.
 
-Configure `update-check.latest-version-url` in `plugins/BimmalordSpawners/config.yml`. The endpoint may return a plain-text version such as `26.4.1`, or the GitHub Releases API JSON for a latest release (the `tag_name` field is read). The URL is intentionally blank by default because this source archive does not identify a public release repository. When configured, the result is also reported in the server console: the installed and available versions are shown when an update exists, and both versions are shown when the plugin is up to date. The message template is editable at `update-check.message`; it supports `{current-version}` and `{latest-version}`.
+The plugin uses the GitHub Releases API for this repository by default: `https://api.github.com/repos/Bimmalord/bimmalordspawners/releases/latest`. It reads the `tag_name` from the latest published release. Publish each stable plugin version as a GitHub Release and use the exact plugin version as its tag (for example `26.4.2`; a leading `v` is also accepted). Fresh installations receive this URL automatically, and existing installations with a missing or blank URL are filled in on startup. A GitHub Release must be published before the endpoint can return a latest version; a repository tag without a published Release is not enough. When an update is found, the installed and available versions are reported in the console and privately to OPs. The message template is editable at `update-check.message`; it supports `{current-version}` and `{latest-version}`.
 
 ## Resource pack
 
