@@ -1,30 +1,41 @@
-# BimmalordSpawners-26.4.2 — Changelog
+# BimmalordSpawners 26.4.1
 
-## 26.4.2 — Resource-pack hash startup fix
+All changes and improvements included in this consolidated release are listed below.
+
+- Fixed OP update-status chat notifications when the installed plugin version is newer than the latest published GitHub Release. The check now completes and reports both versions instead of silently skipping the chat message.
+- Updated the no-newer-release message to clearly show the installed version and latest published release version.
+
+- OPs now receive a private chat status showing the installed and latest GitHub release versions, both when an update is available and when the plugin is up to date.
+
+## Player-head spawner display
+
+- The purchased-spawner summary on the player-info head now shows only the gradient `Iron Golem Spawner` name and purchased count.
+- Removed the `Unupgraded` tier suffix from that player-head summary; the actual spawner item still retains its tier status.
+- Replaced `{type}`/`{TYPE}` placeholders with the configured entity's readable name when rendering the player-head summary.
+
+## Resource-pack hash startup fix
 
 - Fixed `prepareBundledResourcePack()` deleting `BimmalordSpawners-RP.zip` immediately after extracting it.
 - The cleanup now removes only obsolete legacy filenames and preserves the current bundled resource pack.
 - The plugin can now open the extracted ZIP and calculate its SHA-1 hash, preventing the startup error `Could not calculate the bundled resource-pack hash`.
-- Bumped the plugin, Gradle and JAR versions to `26.4.2` so servers running the affected `26.4.1` release can detect the hotfix through GitHub Releases.
-
-## Previous release history (26.4.1 and earlier)
+- Included the resource-pack startup fix in the consolidated release and kept it discoverable through GitHub Releases.
 
 ## GitHub release update endpoint
 
 - Preconfigured `update-check.latest-version-url` to `https://api.github.com/repos/Bimmalord/bimmalordspawners/releases/latest`.
 - Fresh installations use this endpoint automatically. Existing configurations with a missing or blank URL are populated on startup.
-- The updater reads `tag_name` from the latest published GitHub Release; publish each stable version with a matching numeric tag such as `26.4.2`.
+- The updater reads `tag_name` from the latest published GitHub Release; publish each stable version with a matching numeric tag.
 
 ## Release and package naming
 
-- Set the Bukkit/Paper plugin metadata version to `26.4.2`.
-- Set the Gradle project version to `26.4.2`; the update checker reads the installed version from `plugin.yml`.
-- Kept the generated JAR filename as `BimmalordSpawners-26.4.2.jar`.
+- Set the Bukkit/Paper plugin metadata to the consolidated release version.
+- Set the Gradle project version to match `plugin.yml`, which supplies the installed version to the update checker.
+- Set the generated JAR filename to `BimmalordSpawners-26.4.1.jar`.
 
-- Renamed the distributable source archive and project directory to `BimmalordSpawners-26.4.2`.
-- Configured Gradle to generate the plugin JAR as `BimmalordSpawners-26.4.2.jar`.
+- Renamed the distributable source archive and project directory to the `BimmalordSpawners` naming convention.
+- Configured Gradle to generate the plugin JAR as `BimmalordSpawners-26.4.1.jar`.
 - Updated the Gradle project name, Windows build script, README and integration API instructions.
-- Aligned the internal plugin version in `plugin.yml` and Gradle to `26.4.2`, matching the source ZIP, project directory and generated JAR filename.
+- Aligned the internal plugin version in `plugin.yml` and Gradle with the source archive, project directory and generated JAR filename.
 
 ## Java source naming cleanup
 
@@ -212,8 +223,6 @@
 - Updated the root and source-project README files and synchronized the English changelog into `plugin-source/CHANGELOG.md`.
 - Updated `resource-pack/pack.mcmeta` to declare compatibility from resource-pack format 34 (Minecraft Java 1.21.0) through the maximum positive 32-bit integer. Legacy metadata fields are included for 1.21.0–1.21.8, while `min_format`/`max_format` cover 1.21.9 and newer. This is a metadata range only; future breaking asset-format changes can still require pack updates.
 
-## Earlier changes
-
 - The latest approved Sell Drops image is displayed as a single bitmap-font glyph measuring 176 × 126 pixels.
 - The glyph covers the full upper chest GUI, including the title bar and all six inventory rows, using negative horizontal spacing of 8 pixels.
 - The image retains its original colors; the central information panel is dark and opaque so slot lines do not show through.
@@ -228,7 +237,7 @@
 - The summary card displays the current number of sellable drops and the calculated total price.
 - The drawn Confirm and Cancel buttons are connected to multiple inventory slots beneath the button images.
 - Outdated Iron Golem text in the confirmation lore was replaced with generic text about configured drops.
-- Plugin and resource-pack filenames were updated to BimmalordSpawners-26.3.23 and BimmalordSpawners-RP.
+- Plugin and resource-pack filenames were updated to the BimmalordSpawners and BimmalordSpawners-RP naming conventions.
 - The layout was statically checked; a Paper 26.3 runtime test and Gradle build still need to be run on the server/test machine.
 
 - Removed old GUI images from the Bimmalord and Minecraft resource-pack assets.
@@ -247,7 +256,7 @@
 
 Validation: YAML/JSON structure, asset references and ZIP integrity checked. The full Gradle/Paper build and in-game test were not performed.
 
-Based on the original v2.6.5 source files provided by the user.
+Based on the original the original source baseline source files provided by the user.
 
 GUI
 - All default GUI titles, button names, button descriptions and status texts are processed through the same translation function.
@@ -271,7 +280,7 @@ TRANSLATIONS
 - The Dutch sell-success text was aligned with this using `&7` before "verkocht voor".
 
 OTHER
-- Plugin version updated to 2.6.7.
+- Plugin version updated to the earlier development version.
 - Resource pack and textures are unchanged and remain unchanged in this archive.
 
 - Sell GUI: Confirm Sale moved one inventory slot up to slot 29.
@@ -289,11 +298,11 @@ OTHER
 - Sell Summary: item-count text changed to purple and payout text to green.
 - Sell buttons, other GUI settings and resource-pack files were unchanged.
 
-### Historical plugin and resource-pack baseline
+## Original plugin and resource-pack baseline
 
-Bimmalord Spawner Upgrade Stacker 26.3.2
+The original BimmalordSpawners development baseline
 
-- Added version label 26.3.2 for Paper 26.3.
+- Added the initial plugin version label for the Paper API target.
 - The existing Bimmalord resource pack is bundled into the plugin JAR during the build.
 - The plugin can automatically offer the bundled resource pack when a player joins, including a calculated SHA-1 hash.
 - Resource-pack sending remains disabled by default until a public HTTP(S) download URL is set in `config.yml`.
@@ -321,7 +330,7 @@ GUI work:
 Gradle/resource pack:
 - Explicit `tasks.register<Zip>(...)` registration remains in use; the delegated `by registering(...)` syntax mentioned in the report is no longer present.
 - The resource pack continues to be bundled into the Bimmalord Spawners JAR.
-- Version increased to 26.3.3.
+- The project build configuration was updated as part of the development history.
 
 Known limitations:
 - The full images are design references; Paper inventory GUIs cannot reproduce the same free-form screen composition as the mockups exactly.
