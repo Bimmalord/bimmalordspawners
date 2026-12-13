@@ -1,0 +1,32 @@
+# Upgrade navigation screen, based on the supplied Upgrades reference.
+size: 54
+title: '<gradient:#5e00a3:#bb03bb:#5e00a3><bold>Upgrades</bold></gradient>'
+tier:
+  slot: 20
+  material: SPAWNER
+  name: '&d&lTier Upgrade'
+  lore:
+    - '&7Upgrade the tier of your spawner.'
+    - '&eChoose one of your spawners'
+interval:
+  slot: 22
+  material: RECOVERY_COMPASS
+  name: '&b&lInterval Upgrade'
+  lore:
+    - '&7Shorten the spawn interval.'
+    - '&eChoose a spawner tier'
+stack:
+  slot: 24
+  material: CHEST
+  name: '&6&lStack Upgrade'
+  lore:
+    - '&7Current stack capacity: &a{current}'
+    - '&7Next stack capacity: &e{next}'
+    - '&7Upgrade cost: &c{price}'
+    - '&eClick to purchase this upgrade'
+back:
+  slot: 53
+  material: ARROW
+  name: '&c&lBack to Main Shop'
+  lore:
+    - '&7Return to the main shop menu.'

@@ -1,0 +1,97 @@
+# GUI configuration for spawn interval upgrades. All titles, item names, lore and slots are editable.
+tiers-page:
+  size: 54
+  title: '<gradient:#5e00a3:#bb03bb:#5e00a3:#208043:#445289:#208043><bold>Upgrade Spawn Interval</bold></gradient>'
+  tier-slots:
+    tier-0: 19
+    tier-1: 20
+    tier-2: 21
+    tier-3: 22
+    tier-4: 23
+    tier-5: 24
+    tier-6: 25
+  # Optional icon overrides. Without an override, each tier uses its configured drop
+  # from spawner-drops/irongolem.yml (including Nexo and ItemsAdder providers).
+  # For provider: BUILTIN, all plugin Fire Opal GUI IDs are supported:
+  # fireopal_gem, fireopal_block, fireopal_sword, fireopal_pickaxe, fireopal_axe,
+  # fireopal_shovel, fireopal_hoe, fireopal_helmet, fireopal_chestplate,
+  # fireopal_leggings and fireopal_boots.
+  # Example:
+  # tier-icons:
+  #   tier-6:
+  #     provider: BUILTIN
+  #     item-id: fireopal_sword
+  #     material: AMETHYST_SHARD # fallback if the custom icon cannot be loaded
+  tier-item:
+    name: '{tier}'
+    lore:
+      - '&7Choose one of your {tier} spawner stacks.'
+      - '&eClick to continue'
+  back:
+    slot: 53
+    material: ARROW
+    name: '&c&lBack'
+    lore:
+      - '&7Return to the upgrades menu.'
+
+stacks-page:
+  size: 54
+  title: '<gradient:#5e00a3:#bb03bb:#5e00a3><bold>{tier} Spawner Stacks</bold></gradient>'
+  first-slot: 10
+  last-slot: 43
+  spawner-item:
+    material: SPAWNER
+    name: '{tier} &fSpawner &7(&e{count}x&7)'
+    lore:
+      - '&7Spawn Interval Level: &a{current-interval}&8/&e{max-interval}'
+      - '&7Location: &5{x}&7, &5{y}&7, &5{z}'
+      - '&eClick to upgrade'
+  empty:
+    material: BARRIER
+    name: '&cNo spawner stacks found'
+    lore:
+      - '&7You do not own any stacks of this tier.'
+  back:
+    slot: 53
+    material: ARROW
+    name: '&c&lBack'
+    lore:
+      - '&7Return to the tier selection.'
+
+levels-page:
+  size: 54
+  title: '<gradient:#208043:#445289:#208043><bold>{tier} Interval Upgrades</bold></gradient>'
+  level-slots:
+    level-1: 19
+    level-2: 20
+    level-3: 21
+    level-4: 22
+    level-5: 23
+    level-6: 24
+    level-7: 25
+  unlocked-item:
+    material: CLOCK
+    name: '&a&lUpgrade {level}'
+    lore:
+      - '&7Interval: &a{min-seconds} &8- &c{max-seconds}'
+      - '&aAlready unlocked'
+  next-item:
+    material: LIME_DYE
+    name: '&e&lUpgrade {level}'
+    lore:
+      - '&7Interval: &a{min-seconds} &8- &c{max-seconds}'
+      - '&7Cost for whole stack: &c{cost}'
+      - '&eClick to purchase'
+  locked-item:
+    material: GRAY_DYE
+    name: '&c&lUpgrade {level}'
+    lore:
+      - '&7Interval: &a{min-seconds} &8- &c{max-seconds}'
+      - '&7Cost for whole stack: &c{cost}'
+      - '&cUnlock previous level first'
+  back:
+    slot: 53
+    material: ARROW
+    name: '&c&lBack'
+    lore:
+      - '&7Return to your spawner stacks.'

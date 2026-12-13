@@ -1,0 +1,83 @@
+# Upgrade GUI opened by right-clicking your owned Iron Golem spawner.
+size: 54
+title: '<gradient:#000000:#ba1145:#64a554><bold>Iron Golem Upgrades</bold></gradient>'
+tier-slots:
+  tier-0: 19
+  tier-1: 20
+  tier-2: 21
+  tier-3: 22
+  tier-4: 23
+  tier-5: 24
+  tier-6: 25
+info:
+  slot: 49
+  name: '&e&lSpawner Stack Information'
+  lore:
+    - '&7Spawner count: &f{count}'
+    - '&7Current tier: {tier}'
+    - '&7Price is calculated per spawner.'
+tier-name-format: '<gradient:#a5037f:#ffffff:#a5037f><bold>Iron Golem</bold></gradient> &7(&f{tier}&7)'
+tier-names:
+  tier-0: Coal
+  tier-1: Copper Ingots
+  tier-2: Iron Ingots
+  tier-3: Gold Ingots
+  tier-4: Diamond
+  tier-5: Emerald
+  tier-6: Fire Opal Gem
+# Every GUI tier icon can optionally use a custom provider instead of material.
+# BUILTIN accepts all plugin-owned Fire Opal IDs:
+# fireopal_gem, fireopal_block, fireopal_sword, fireopal_pickaxe, fireopal_axe,
+# fireopal_shovel, fireopal_hoe, fireopal_helmet, fireopal_chestplate,
+# fireopal_leggings and fireopal_boots.
+# Example override:
+# tier-icons:
+#   tier-6:
+#     provider: BUILTIN
+#     item-id: fireopal_sword
+#     material: PAPER # fallback if the configured item cannot be created
+#
+tier-icons:
+  tier-0: { material: COAL }
+  tier-1: { material: COPPER_INGOT }
+  tier-2: { material: IRON_INGOT }
+  tier-3: { material: GOLD_INGOT }
+  tier-4: { material: DIAMOND }
+  tier-5: { material: EMERALD }
+  tier-6: { material: PAPER }
+tier-lore:
+  - '&7Material: {material}'
+  - '&7Stack: &b{count} spawners'
+  - '&7Price per spawner: &c{price_each}'
+  - '&7Total price: &4{price_total}'
+  - '{status}'
+  - '{current}'
+tier-status:
+  unlocked: '&aUnlocked'
+  available: '&eClick to upgrade'
+  locked: '&cLocked'
+current-tier-text: '&bCurrent tier'
+close:
+  slot: 53
+  material: ARROW
+  name: '&c&lBack to Main Shop'
+  lore:
+    - '&7Return to the upgrades menu.'
+
+# Player information shown in the bottom-left corner.
+player-head:
+  slot: 45
+  material: PLAYER_HEAD
+  name: '&6&l{player}'
+  lore:
+    - '&7Balance: &a{balance}'
+
+# Opens spawn interval upgrades for this exact placed spawner stack.
+spawn-interval:
+  slot: 4
+  material: CLOCK
+  name: '&b&lSpawn Interval Upgrade'
+  lore:
+    - '&7Current interval level: &a{current-level}&8/&e{max-level}'
+    - '&7Tier: {tier}'
+    - '&eClick to reduce the spawn interval'

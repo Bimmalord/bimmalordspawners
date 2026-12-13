@@ -1,0 +1,26 @@
+# Add more purchasable spawner types under spawners.<unique-key>.
+size: 54
+title: '<gradient:#0b4c54:#4e9380:#0b4c54><bold>Spawner Shop</bold></gradient>'
+spawners:
+  iron-golem:
+    slot: 22
+    entity-type: IRON_GOLEM
+    material: SPAWNER
+    name: '<gradient:#a5037f:#ffffff:#a5037f><bold>{type} Spawner</bold></gradient> &7(&c{unupgraded}&7)'
+    lore:
+      - '&7Price: &c{price}'
+      - '&7New spawners start unupgraded.'
+      - '&aClick to purchase this spawner'
+back:
+  slot: 53
+  material: IRON_DOOR
+  name: '&c&lBack to Main Shop'
+  lore:
+    - '&7Return to the main shop menu.'
+# Player information shown in the bottom-left corner.
+player-head:
+  slot: 45
+  material: PLAYER_HEAD
+  name: '&6&l{player}'
+  lore:
+    - '&7Balance: &a{balance}'

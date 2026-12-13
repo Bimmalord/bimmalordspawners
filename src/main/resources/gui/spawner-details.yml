@@ -1,0 +1,22 @@
+# Details screen for a placed, player-owned spawner.
+size: 54
+title: '<gradient:#0b4c54:#4e9380:#0b4c54><bold>Spawner</bold></gradient> &8&lInfo'
+info:
+  slot: 22
+  material: SPAWNER
+  name: '<gradient:#a5037f:#ffffff:#a5037f><bold>Iron Golem Spawner</bold></gradient>'
+  lore:
+    - '&7Tier: &e{tier}'
+    - '&7Interval: &e{interval}'
+    - '&7Stacks: &5{count}'
+    - '&7Price: &c{price}'
+upgrade:
+  slot: 29
+  material: OBSERVER
+  name: '&d&lUpgrade'
+  lore: ['&7Upgrade this spawner.', '&eClick to continue']
+back:
+  slot: 33
+  material: ARROW
+  name: '&c&lBack'
+  lore: ['&7Return to your spawners.']

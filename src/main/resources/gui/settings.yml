@@ -1,0 +1,102 @@
+# Settings screen matching the supplied reference: language, currency, notifications and compact GUI.
+size: 54
+title: '&8&lSettings'
+header:
+  slot: 4
+  material: BEACON
+  name: '&f&lSettings'
+  lore: []
+language:
+  icon:
+    slot: 10
+    material: WRITABLE_BOOK
+    name: '&b&lLanguage'
+    lore: ['&7Choose the plugin language.']
+  previous:
+    slot: 11
+    material: ARROW
+    name: ' '
+    lore: ['&7Previous language']
+  value:
+    slot: 13
+    material: OAK_SIGN
+    name: '&3&l{value}'
+    lore: ['&7Selected language']
+  next:
+    slot: 15
+    material: ARROW
+    name: ' '
+    lore: ['&7Next language']
+currency:
+  icon:
+    slot: 19
+    material: EMERALD
+    name: '&6&lCurrency'
+    lore: ['&7Choose the display currency.']
+  previous:
+    slot: 20
+    material: ARROW
+    name: ' '
+    lore: ['&7Previous currency']
+  value:
+    slot: 22
+    material: OAK_SIGN
+    name: '&f&l{value}'
+    lore: ['&7Display format only, does not convert balances.']
+  next:
+    slot: 24
+    material: ARROW
+    name: ' '
+    lore: ['&7Next currency']
+notifications:
+  icon:
+    slot: 28
+    material: REDSTONE_TORCH
+    name: '&e&lNotifications'
+    lore: ['&7Show purchase and upgrade confirmations.']
+  previous:
+    slot: 29
+    material: ARROW
+    name: ' '
+    lore: ['&7Toggle notifications']
+  value:
+    slot: 31
+    material: OAK_SIGN
+    name: '&f&l{value}'
+    lore: ['&7Notifications &aon &7or &coff']
+  next:
+    slot: 33
+    material: ARROW
+    name: ' '
+    lore: ['&7Toggle notifications']
+compact:
+  icon:
+    slot: 37
+    material: COMPARATOR
+    name: '&d&lCompact GUI'
+    lore: ['&7Shorten descriptive item tooltips.']
+  previous:
+    slot: 38
+    material: ARROW
+    name: ' '
+    lore: ['&7Toggle compact mode']
+  value:
+    slot: 40
+    material: OAK_SIGN
+    name: '&f&l{value}'
+    lore: ['&7Compact GUI &aon &7or &coff']
+  next:
+    slot: 42
+    material: ARROW
+    name: ' '
+    lore: ['&7Toggle compact mode']
+back:
+  slot: 50
+  material: IRON_DOOR
+  name: '&c&lBack to Main Shop'
+  lore: ['&7Discard changes and return.']
+save:
+  slot: 48
+  material: NETHER_STAR
+  name: '&a&lSave'
+  lore: ['&7Save all settings and return.']
